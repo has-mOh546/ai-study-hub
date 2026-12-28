@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>تسجيل الدخول - AI Study Hub</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body class="auth-page">
+    <header>
+      <h1>AI Study Hub</h1>
+      <p>رفيقك الذكي لتلخيص المحاضرات وصناعة الاختبارات</p>
+    </header>
+    <main>
+      <button type="button" id="show-login" class="active">تسجيل الدخول</button>
+      <button type="button" id="show-signup">إنشاء حساب</button>
+
+      <section id="loginSection">
+        <h2>تسجيل الدخول</h2>
+        <form action="php/login.php" method="post" id="login-form">
+          <label for="login-email">البريد الإلكتروني</label>
+          <input
+            type="email"
+            id="login-email"
+            name="email"
+            placeholder="مثل: student@university.edu"
+            required
+          />
+
+          <label for="login-password">كلمة المرور</label>
+          <div class="password-wrapper">
+            <input
+              type="password"
+              id="login-password"
+              name="password"
+              placeholder="8 أحرف على الأقل"
+              required
+            />
+            <button type="button" class="toggle-password">👁️</button>
+          </div>
+
+          <input type="checkbox" id="remember" name="remember" />
+          <label for="remember">تذكرني</label>
+
+          <a href="#">نسيت كلمة المرور؟</a>
+
+          <button type="submit">تسجيل الدخول</button>
+        </form>
+      </section>
+
+      <section id="signupSection" class="hidden">
+        <h2>إنشاء حساب</h2>
+        <form action="php/signup.php" method="post" id="signup-form">
+          <label for="full-name">الاسم الكامل</label>
+          <input
+            type="text"
+            id="full-name"
+            name="full_name"
+            placeholder="مثل: أحمد محمد علي"
+            required
+          />
+
+          <label for="signup-email">البريد الإلكتروني</label>
+          <input
+            type="email"
+            id="signup-email"
+            name="email"
+            placeholder="مثل: student@university.edu"
+            required
+          />
+
+          <label for="signup-password">كلمة المرور</label>
+          <div class="password-wrapper">
+            <input
+              type="password"
+              id="signup-password"
+              name="password"
+              placeholder="8 أحرف على الأقل"
+              required
+            />
+            <button type="button" class="toggle-password">👁️</button>
+          </div>
+
+          <label for="confirm-password">تأكيد كلمة المرور</label>
+          <div class="password-wrapper">
+            <input
+              type="password"
+              id="confirm-password"
+              name="confirm_password"
+              required
+            />
+            <button type="button" class="toggle-password">👁️</button>
+          </div>
+
+          <label for="major">التخصص الجامعي</label>
+          <input
+            type="text"
+            id="major"
+            name="major"
+            placeholder="مثل: ذكاء اصطناعي"
+            required
+          />
+
+          <button type="submit">إنشاء حساب</button>
+        </form>
+      </section>
+
+      <p id="feedback-msg"></p>
+    </main>
+    <footer>
+      <p>
+        &copy; 2026 <bdi>AI Study Hub</bdi> — مشروع مادة تطوير الويب. جميع
+        الحقوق محفوظة.
+      </p>
+    </footer>
+    <script src="js/auth.js"></script>
+  </body>
+</html>

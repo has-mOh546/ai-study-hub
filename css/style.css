@@ -1,0 +1,806 @@
+/* =========================================
+   1. المتغيرات والأساسيات العامة
+   ========================================= */
+
+:root {
+    --bg-main: #F7F6F2;
+    --bg-card: #FFFFFF;
+    --text-main: #1E2421;
+    --text-muted: #5C6660;
+    --primary: #1F5C4D;
+    --primary-hover: #16463A;
+    --primary-soft: #E8F1EE;
+    --border: #E3E1D9;
+    --danger: #B83A3A;
+    --danger-soft: #FBEAEA;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+}
+
+main {
+    max-width: 1000px;
+    margin: 32px auto;
+    padding: 0 24px;
+}
+
+main > h1 {
+    font-size: 1.75rem;
+    margin-bottom: 24px;
+    color: var(--text-main);
+}
+
+/* كلاس مساعد سنستخدمه لاحقاً في JavaScript لإخفاء العناصر */
+.hidden {
+    display: none;
+}
+
+/* =========================================
+   2. شريط التنقل والتذييل (مشترك)
+   ========================================= */
+
+header nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: var(--bg-card);
+    border-bottom: 1px solid var(--border);
+    padding: 16px 32px;
+}
+
+header nav > a {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--primary);
+    text-decoration: none;
+}
+
+header nav ul {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+header nav ul a {
+    text-decoration: none;
+    color: var(--text-main);
+    font-weight: 500;
+    transition: color 0.2s ease;
+}
+
+header nav ul a:hover {
+    color: var(--primary);
+}
+
+#user-greeting {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+}
+
+#logout-btn {
+    color: var(--danger);
+}
+
+#logout-btn:hover {
+    text-decoration: underline;
+    color: var(--danger);
+}
+
+footer {
+    text-align: center;
+    margin-top: 48px;
+    padding: 24px;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    border-top: 1px solid var(--border);
+}
+
+/* =========================================
+   3. تنسيق النماذج والحقول والأزرار العامة
+   ========================================= */
+
+label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: var(--text-main);
+}
+
+label[for="remember"] {
+    display: inline-block;
+    margin-top: 10px;
+    margin-left: 6px;
+    font-weight: 400;
+    cursor: pointer;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="search"],
+input[type="file"] {
+    width: 100%;
+    padding: 10px 12px;
+    margin-bottom: 16px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 0.95rem;
+    background-color: var(--bg-card);
+    color: var(--text-main);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+input[type="file"] {
+    background-color: var(--bg-main);
+    border-style: dashed;
+    cursor: pointer;
+}
+
+input:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px var(--primary-soft);
+}
+
+input[type="checkbox"],
+input[type="radio"] {
+    accent-color: var(--primary);
+    cursor: pointer;
+}
+
+button[type="submit"] {
+    padding: 12px 24px;
+    margin-top: 8px;
+    background-color: var(--primary);
+    color: var(--bg-card);
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+button[type="submit"]:hover {
+    background-color: var(--primary-hover);
+}
+
+/* =========================================
+   4. صفحة تسجيل الدخول (login.html)
+   ========================================= */
+
+.auth-page header {
+    text-align: center;
+    margin-top: 40px;
+    margin-bottom: 24px;
+}
+
+.auth-page header h1 {
+    color: var(--primary);
+    font-size: 2rem;
+}
+
+.auth-page header p {
+    color: var(--text-muted);
+    margin-top: 8px;
+}
+
+.auth-page main {
+    max-width: 440px;
+    margin: 0 auto;
+    background-color: var(--bg-card);
+    padding: 32px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(30, 36, 33, 0.06);
+}
+
+.auth-page section h2 {
+    font-size: 1.25rem;
+    margin-top: 24px;
+    margin-bottom: 16px;
+}
+
+#show-login,
+#show-signup {
+    padding: 10px 18px;
+    margin-left: 8px;
+    background-color: var(--primary-soft);
+    color: var(--primary);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+#show-login:hover,
+#show-signup:hover,
+#show-login.active,
+#show-signup.active {
+    background-color: var(--primary);
+    color: var(--bg-card);
+}
+
+.auth-page button[type="submit"] {
+    width: 100%;
+}
+
+.auth-page form a {
+    display: block;
+    margin-top: 12px;
+    color: var(--primary);
+    text-decoration: none;
+    font-size: 0.9rem;
+}
+
+.auth-page form a:hover {
+    text-decoration: underline;
+}
+
+#feedback-msg {
+    margin-top: 16px;
+    text-align: center;
+    font-weight: 500;
+    font-size: 0.95rem;
+}
+
+/* =========================================
+   5. لوحة المواد الدراسية (index.html)
+   ========================================= */
+
+#upload-section,
+#courses-section {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 28px;
+    margin-bottom: 28px;
+}
+
+#upload-section h2,
+#courses-section h2 {
+    font-size: 1.25rem;
+    margin-bottom: 20px;
+    color: var(--primary);
+}
+
+#upload-status {
+    margin-top: 14px;
+    font-weight: 500;
+    color: var(--primary);
+}
+
+#search-courses {
+    max-width: 400px;
+    margin-bottom: 24px;
+}
+
+#courses-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+}
+
+.course-card {
+    background-color: var(--bg-main);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.course-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--primary);
+}
+
+.course-card h3 {
+    font-size: 1.15rem;
+    color: var(--text-main);
+    margin-bottom: 6px;
+}
+
+.course-card .lecture-title {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    margin-bottom: 10px;
+}
+
+.course-card time {
+    display: block;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin-bottom: 12px;
+}
+
+.course-card .lecture-status {
+    display: inline-block;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--primary);
+    background-color: var(--primary-soft);
+    padding: 4px 10px;
+    border-radius: 6px;
+    margin-bottom: 16px;
+}
+
+.btn-study {
+    display: inline-block;
+    padding: 8px 16px;
+    margin-left: 8px;
+    background-color: var(--primary);
+    color: var(--bg-card);
+    text-decoration: none;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: background-color 0.2s ease;
+}
+
+.btn-study:hover {
+    background-color: var(--primary-hover);
+}
+
+.btn-delete {
+    padding: 8px 14px;
+    background-color: transparent;
+    color: var(--danger);
+    border: 1px solid var(--danger);
+    border-radius: 6px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.btn-delete:hover {
+    background-color: var(--danger-soft);
+}
+
+#empty-courses-msg {
+    text-align: center;
+    color: var(--text-muted);
+    margin-top: 16px;
+}
+
+/* =========================================
+   6. صفحة المذاكرة (study.html)
+   ========================================= */
+
+main > a {
+    display: inline-block;
+    margin-bottom: 16px;
+    color: var(--primary);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+main > a:hover {
+    text-decoration: underline;
+}
+
+main > header {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px 28px;
+    margin-bottom: 24px;
+}
+
+#lecture-title-heading {
+    font-size: 1.5rem;
+    color: var(--text-main);
+    margin-bottom: 6px;
+}
+
+#course-name-label {
+    color: var(--text-muted);
+    margin-bottom: 14px;
+}
+
+#view-pdf-link {
+    display: inline-block;
+    padding: 8px 16px;
+    background-color: var(--primary-soft);
+    color: var(--primary);
+    text-decoration: none;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+#view-pdf-link:hover {
+    background-color: var(--primary);
+    color: var(--bg-card);
+}
+
+#study-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.tab-btn {
+    padding: 10px 20px;
+    background-color: var(--bg-card);
+    color: var(--text-main);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.tab-btn:hover,
+.tab-btn.active {
+    background-color: var(--primary);
+    color: var(--bg-card);
+    border-color: var(--primary);
+}
+
+.study-panel {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 28px;
+    margin-bottom: 24px;
+}
+
+.study-panel h2 {
+    font-size: 1.3rem;
+    color: var(--primary);
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+}
+
+/* قسم الملخص */
+#summary-content h3 {
+    font-size: 1.1rem;
+    color: var(--text-main);
+    margin-top: 20px;
+    margin-bottom: 10px;
+}
+
+#summary-content p {
+    margin-bottom: 14px;
+    color: var(--text-main);
+}
+
+#summary-content ul {
+    padding-right: 22px;
+}
+
+#summary-content li {
+    margin-bottom: 10px;
+}
+
+/* قسم البطاقات التعليمية */
+#flashcard-counter {
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    font-weight: 600;
+    margin-bottom: 16px;
+}
+
+.flashcard {
+    max-width: 600px;
+    margin: 0 auto 20px auto;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.flashcard-front,
+.flashcard-back {
+    padding: 28px;
+    text-align: center;
+}
+
+.flashcard-front {
+    background-color: var(--bg-main);
+    border-bottom: 1px solid var(--border);
+}
+
+.flashcard-back {
+    background-color: var(--primary-soft);
+}
+
+.flashcard span {
+    display: inline-block;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--primary);
+    background-color: var(--bg-card);
+    border: 1px solid var(--border);
+    padding: 3px 12px;
+    border-radius: 20px;
+    margin-bottom: 14px;
+}
+
+#flashcard-question {
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--text-main);
+}
+
+#flashcard-answer {
+    font-size: 1.05rem;
+    color: var(--text-main);
+}
+
+#flashcard-controls {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+#prev-card-btn,
+#next-card-btn,
+#retry-quiz-btn {
+    padding: 10px 18px;
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+#prev-card-btn:hover,
+#next-card-btn:hover,
+#retry-quiz-btn:hover {
+    border-color: var(--primary);
+    background-color: var(--primary-soft);
+}
+
+#flip-card-btn {
+    padding: 10px 24px;
+    background-color: var(--primary);
+    color: var(--bg-card);
+    border: none;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+#flip-card-btn:hover {
+    background-color: var(--primary-hover);
+}
+
+/* قسم الاختبار القصير */
+.quiz-question {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 20px;
+    background-color: var(--bg-main);
+}
+
+.quiz-question legend {
+    font-weight: 700;
+    font-size: 1.05rem;
+    padding: 0 10px;
+    color: var(--text-main);
+}
+
+.quiz-option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    margin-top: 10px;
+    background-color: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: border-color 0.2s ease;
+}
+
+.quiz-option:hover {
+    border-color: var(--primary);
+}
+
+.quiz-option label {
+    margin-bottom: 0;
+    font-weight: 400;
+    cursor: pointer;
+    flex: 1;
+}
+
+#quiz-result {
+    margin-top: 24px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+#quiz-score {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--primary);
+}
+
+/* =========================================
+   7. التجاوب مع شاشات الهواتف (Responsive)
+   ========================================= */
+
+@media (max-width: 768px) {
+    header nav {
+        flex-direction: column;
+        gap: 12px;
+        padding: 16px;
+    }
+
+    main {
+        padding: 0 16px;
+    }
+
+    .auth-page main {
+        margin: 0 16px;
+        padding: 24px;
+    }
+
+    #upload-section,
+    #courses-section,
+    .study-panel {
+        padding: 20px;
+    }
+}
+.password-wrapper {
+  position: relative;
+}
+.password-wrapper input {
+  padding-left: 40px;
+}
+.toggle-password {
+  position: absolute;
+  left: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  width: auto;
+  padding: 0;
+  cursor: pointer;
+}
+#upload-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+.quiz-question.is-correct {
+  border: 2px solid #16a34a;
+  background-color: #f0fdf4;
+}
+
+.quiz-question.is-wrong {
+  border: 2px solid #dc2626;
+  background-color: #fef2f2;
+}
+
+.option-correct {
+  background-color: #dcfce7;
+  color: #166534;
+  border-radius: 6px;
+  padding: 4px 8px;
+  font-weight: 600;
+}
+
+.option-wrong {
+  background-color: #fee2e2;
+  color: #991b1b;
+  border-radius: 6px;
+  padding: 4px 8px;
+}
+
+#quiz-form button[type="submit"]:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+.alert-error {
+  background-color: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #991b1b;
+  padding: 12px 16px;
+  border-radius: 8px;
+  margin-bottom: 16px;
+  overflow-wrap: anywhere;
+}
+
+.reanalyze-box {
+  background-color: #fffbeb;
+  border: 1px solid #fde68a;
+  color: #92400e;
+  padding: 16px;
+  border-radius: 10px;
+  margin-bottom: 20px;
+}
+
+.btn-reanalyze {
+  background-color: #2563eb;
+  color: #fff;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 15px;
+  margin-top: 8px;
+}
+
+.btn-reanalyze:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.empty-state {
+  text-align: center;
+  color: #6b7280;
+  padding: 24px 12px;
+}
+
+@media (max-width: 768px) {
+  header,
+  nav {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  main,
+  .study-panel,
+  .course-card {
+    padding: 14px;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+
+#study-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .tab-btn {
+    flex: 1 1 auto;
+    font-size: 14px;
+    padding: 8px 10px;
+  }
+
+  .btn-reanalyze,
+  #upload-btn {
+    width: 100%;
+  }
+
+  .quiz-question label {
+    display: block;
+    margin-bottom: 6px;
+  }
+}
